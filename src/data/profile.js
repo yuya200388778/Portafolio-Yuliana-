@@ -7,7 +7,8 @@ export const profile = {
     'Diseño y desarrollo soluciones tecnológicas que ordenan la información y hacen más simples los procesos de una organización.',
   bio: [
     'Soy estudiante de Tecnología en Sistemas de Información, una formación que me ha permitido desarrollar conocimientos y habilidades en el área de las tecnologías de la información, especialmente en el análisis, diseño y desarrollo de soluciones tecnológicas.',
-    'Durante mi proceso de formación he adquirido conocimientos relacionados con bases de datos, programación, desarrollo de aplicaciones web, modelado de sistemas y gestión de la información. Me interesa especialmente el desarrollo de software y la implementación de herramientas tecnológicas que permitan optimizar procesos, mejorar la organización de la información y responder a las necesidades de las organizaciones.',
+    'Durante mi proceso de formación he adquirido conocimientos relacionados con bases de datos, programación, desarrollo de aplicaciones web, modelado de sistemas y gestión de la información.',
+    'Me interesa especialmente el desarrollo de software y la implementación de herramientas tecnológicas que permitan optimizar procesos, mejorar la organización de la información y responder a las necesidades de las organizaciones.',
   ],
   experience: {
     company: 'Bancoomeva',

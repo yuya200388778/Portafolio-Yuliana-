@@ -4,3 +4,7 @@ build/
 .idea/
 .DS_Store
 *.[pP][dD][fF]
+
+# Instalación y datos locales de Impeccable
+/.agents/skills/impeccable/
+/.impeccable/
