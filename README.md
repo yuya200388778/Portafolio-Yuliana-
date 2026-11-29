@@ -52,7 +52,7 @@ La aplicación se recorre en una sola página. [App.js](src/App.js) reúne las s
 | --- | --- |
 | Presentación y biografía | Ver la foto, el nombre y el perfil de Yuliana. Los botones **Ver proyectos** y **Contactar** llevan directamente a esas secciones. En **Sobre mí** se describen su formación, intereses y conocimientos. |
 | Proyectos | Explorar los 20 proyectos en páginas de hasta 10 tarjetas, con categoría, título y descripción. **Anterior** y **Siguiente** recorren los resultados. Al pulsar una categoría se muestra su primera página. Cada filtro indica cuántos proyectos contiene y **Todos** recupera el catálogo completo. |
-| Tecnologías, estudios y experiencia | Consultar la formación, tres tecnologías con imagen, las herramientas de IA del proyecto y la trayectoria laboral. Las experiencias se editan en el arreglo `experience` del perfil. |
+| Tecnologías, estudios y experiencia | Consultar la formación, tres tecnologías con imagen y la trayectoria laboral. Las experiencias se editan en el arreglo `experience` del perfil. |
 | Propuesta de valor | Recorrer tres aportes mediante el carrusel y leer cómo se relacionan la experiencia administrativa y el diseño de sistemas. |
 | Chat y contacto | El botón flotante **Chat IA**, en la esquina inferior derecha, abre el asistente desde cualquier sección. Al minimizarlo se conservan la conversación y el borrador. En **Contacto** se pueden registrar propuestas y ver la confirmación del envío. |
 
@@ -67,7 +67,6 @@ La aplicación se recorre en una sola página. [App.js](src/App.js) reúne las s
 
 | Vista exigida por la guía | Qué falta completar |
 | --- | --- |
-| Presentación y biografía | Configurar al menos dos redes sociales. |
 | Proyectos | Cada tarjeta debe mostrar cinco atributos y ofrecer un botón **Ver detalle** que abra un panel lateral con los ocho atributos del proyecto. La zona superior debe permitir filtrar por dos atributos, uno mediante un selector, con botones **Filtrar** y **Limpiar filtros**. |
 | Trayectoria laboral | Añadir dos experiencias reales a la línea de tiempo para alcanzar las tres exigidas por la guía. |
 
