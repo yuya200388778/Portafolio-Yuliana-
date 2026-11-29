@@ -4,14 +4,29 @@ Proyecto final de React con IA, desarrollado en la línea de portafolio personal
 
 ## Ejecutar el portafolio
 
-Con Node.js y npm instalados, ejecuta estos comandos desde la raíz del repositorio.
+Con Node.js 22.13 o posterior y npm instalados, ejecuta estos comandos desde la raíz del repositorio.
 
 ```bash
 npm install
 npm start
 ```
 
-Abre `http://localhost:3000` en el navegador. Para generar la versión de producción en la carpeta `build/`, ejecuta `npm run build`.
+Abre `http://localhost:3000` en el navegador. En producción ejecuta `npm run build` y luego `npm run serve`. El servidor Node sirve la página y las rutas `/api/chat` y `/api/contact`. El puerto se configura con `PORT`.
+
+### Activar el chat
+
+Abre el archivo `.env` en la raíz. En una copia nueva del repositorio, copia primero `.env.example` a `.env`. Escribe tu clave de la API de OpenAI después del signo igual de `OPENAI_API_KEY`, guarda y reinicia el servidor.
+
+```dotenv
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-5-nano
+```
+
+La clave se utiliza en el servidor. Git excluye el archivo local. El modelo se puede cambiar por otro con acceso a la API de respuestas. [Documentación de OpenAI](https://developers.openai.com/api/docs/quickstart)
+
+OpenAI retirará `gpt-5-nano` el 11 de diciembre de 2026. Para continuar a partir de esa fecha, cambia `OPENAI_MODEL` a `gpt-6-luna` y reinicia el servidor. [Calendario oficial de retiros](https://developers.openai.com/api/docs/deprecations)
+
+El asistente recibe el perfil, el catálogo y hasta ocho mensajes previos por pregunta. El historial se guarda en el navegador y se puede borrar desde el chat. El formulario funciona de manera independiente y registra cada propuesta en `datos-privados/contactos.ndjson`. En un alojamiento con disco temporal, configura `CONTACT_DATA_DIR` para apuntar a un volumen persistente fuera del directorio público.
 
 ## Módulos y funcionamiento
 
@@ -21,8 +36,9 @@ La aplicación se recorre en una sola página. [App.js](src/App.js) reúne las s
 | --- | --- |
 | Presentación y biografía | Ver la foto, el nombre y el perfil de Yuliana. Los botones **Ver proyectos** y **Contactar** llevan directamente a esas secciones. En **Sobre mí** se describen su formación, intereses y conocimientos. |
 | Proyectos | Explorar los 20 proyectos en páginas de hasta 10 tarjetas, con categoría, título y descripción. **Anterior** y **Siguiente** recorren los resultados. Al pulsar una categoría se muestra su primera página. Cada filtro indica cuántos proyectos contiene y **Todos** recupera el catálogo completo. |
-| Experiencia | Consultar la experiencia en Bancoomeva y las competencias desarrolladas en el área administrativa. |
-| Contacto y pie de página | Abrir el cliente de correo desde el enlace de contacto. El correo configurado es de ejemplo. La sección también admite enlaces a LinkedIn y GitHub cuando se completan en el perfil. El pie resume la formación de la autora e incluye su nombre y el año. |
+| Tecnologías, estudios y experiencia | Consultar la formación, tres tecnologías con imagen, las herramientas de IA del proyecto y la trayectoria laboral. Las experiencias se editan en el arreglo `experience` del perfil. |
+| Propuesta de valor | Recorrer tres aportes mediante el carrusel y leer cómo se relacionan la experiencia administrativa y el diseño de sistemas. |
+| Chat y contacto | Conversar con el asistente o registrar una propuesta mediante un formulario validado en el navegador y el servidor. La confirmación aparece al guardar la solicitud. El pie resume la formación de la autora. |
 
 ### Dónde se edita el contenido
 
@@ -37,8 +53,6 @@ La aplicación se recorre en una sola página. [App.js](src/App.js) reúne las s
 | --- | --- |
 | Presentación y biografía | Configurar al menos dos redes sociales. |
 | Proyectos | Cada tarjeta debe mostrar cinco atributos y ofrecer un botón **Ver detalle** que abra un panel lateral con los ocho atributos del proyecto. La zona superior debe permitir filtrar por dos atributos, uno mediante un selector, con botones **Filtrar** y **Limpiar filtros**. |
-| Stack tecnológico y estudios | Reunir los estudios y las tecnologías en una vista con al menos tres tarjetas de tecnologías, cada una con descripción e imagen. Incluir al menos dos herramientas de IA utilizadas y una línea de tiempo con un mínimo de tres experiencias laborales. |
-| Chat y contacto | Conectar un chat a un modelo de IA mediante API para enviar mensajes, recibir respuestas y guardar el historial. Incorporar un formulario con nombre, apellidos, correo, teléfono y descripción del proyecto. Todos los campos son obligatorios. Nombre y apellidos admiten solo letras, hasta 20 caracteres por campo. El correo debe ser válido y el teléfono admite solo dígitos. Al enviar el formulario debe aparecer una confirmación. |
-| Propuesta de valor | Crear una vista con título que explique qué aporta Yuliana en su profesión. Debe incluir una sección principal con carrusel, una segunda sección de contenido libre y un pie de página. |
+| Trayectoria laboral | Añadir dos experiencias reales a la línea de tiempo para alcanzar las tres exigidas por la guía. |
 
 La guía también evalúa el paso de datos mediante props, el ciclo de vida de los componentes, la carga de información con `useEffect`, el estado compartido con `useContext` y la asincronía con promesas. Para el módulo de IA se evalúan además la elección del modelo, el diseño de prompts y la optimización de tokens.

@@ -8,3 +8,12 @@ build/
 # Instalación y datos locales de Impeccable
 /.agents/skills/impeccable/
 /.impeccable/
+
+# Revisión local de la actividad
+/PENDIENTES-ACTIVIDAD.md
+
+# Configuración privada del chat y solicitudes de contacto
+.env
+.env.*
+!.env.example
+/datos-privados/
