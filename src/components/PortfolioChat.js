@@ -13,12 +13,24 @@ function loadHistory() {
 }
 
 export default function PortfolioChat() {
+  const [open, setOpen] = useState(false)
   const [history, setHistory] = useState(loadHistory)
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState('')
   const [error, setError] = useState('')
   const [storageError, setStorageError] = useState(false)
   const log = useRef(null)
+  const launcher = useRef(null)
+  const minimize = useRef(null)
+
+  function closeChat() {
+    setOpen(false)
+    launcher.current.focus({ preventScroll: true })
+  }
+
+  useEffect(() => {
+    if (open) minimize.current.focus({ preventScroll: true })
+  }, [open])
 
   useEffect(() => {
     try {
@@ -29,8 +41,8 @@ export default function PortfolioChat() {
   }, [history])
 
   useEffect(() => {
-    log.current.scrollTop = log.current.scrollHeight
-  }, [history, pending])
+    if (open) log.current.scrollTop = log.current.scrollHeight
+  }, [history, pending, open])
 
   async function send(event) {
     event.preventDefault()
@@ -51,28 +63,50 @@ export default function PortfolioChat() {
   }
 
   return (
-    <div className="chat-panel">
-      <h3>Asistente del portafolio</h3>
-      <p>Pregunta por la formación, la experiencia o los proyectos de Yuliana.</p>
-      <div className="chat-log" role="log" aria-label="Conversación" ref={log} tabIndex={0}>
-        {!history.length && !pending && <p className="chat-empty">La conversación aparecerá aquí.</p>}
-        {history.map((m, i) => (
-          <div className={'chat-message ' + m.role} key={i}>
-            <strong>{m.role === 'user' ? 'Tú' : 'Asistente'}</strong><p>{m.content}</p>
-          </div>
-        ))}
-        {pending && <div className="chat-message user"><strong>Tú</strong><p>{pending}</p></div>}
-      </div>
-      <form onSubmit={send}>
-        <label>Tu pregunta<textarea value={draft} required maxLength={3000} rows={2} readOnly={!!pending} onChange={e => setDraft(e.target.value)} /></label>
-        <p role="status">{pending && 'Preparando respuesta…'}</p>
-        {error && <p role="alert">{error}</p>}
-        <div className="form-actions">
-          <button className="button" disabled={!!pending || !draft.trim()}>Enviar pregunta</button>
-          {history.length > 0 && <button type="button" className="text-action" disabled={!!pending} onClick={() => { setHistory([]); setError('') }}>Borrar historial</button>}
+    <div className="chat-widget" onKeyDown={event => {
+      if (open && event.key === 'Escape') closeChat()
+    }}>
+      <button className="chat-launcher" type="button" ref={launcher} aria-expanded={open}
+        aria-controls="portfolio-chat" aria-haspopup="dialog" onClick={() => open ? closeChat() : setOpen(true)}>
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H10l-6 2 1.4-5A8.5 8.5 0 1 1 21 11.5Z" />
+          <path d="M8.5 10h7m-7 3.5H13" />
+        </svg>
+        Chat IA
+      </button>
+      <div id="portfolio-chat" className="chat-panel contact-body" role="dialog" aria-labelledby="chat-title" hidden={!open}>
+        <div className="chat-heading">
+          <h2 id="chat-title">Asistente del portafolio</h2>
+          <button type="button" className="chat-minimize" aria-label="Minimizar chat" onClick={closeChat} ref={minimize}>
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          </button>
         </div>
-      </form>
-      <p className="form-note">{storageError ? 'El navegador no permite guardar el historial en este dispositivo.' : 'El historial se guarda en este navegador.'}</p>
+        <div className="chat-log" role="log" aria-label="Conversación" ref={log} tabIndex={0}>
+          {!history.length && !pending && <p className="chat-empty">Pregúntame por la trayectoria y los proyectos de Yuliana, o por cómo preparar tu CV y tus entrevistas.</p>}
+          {history.map((m, i) => (
+            <div className={'chat-message ' + m.role} key={i}>
+              <strong>{m.role === 'user' ? 'Tú' : 'Asistente'}</strong><p>{m.content}</p>
+            </div>
+          ))}
+          {pending && <div className="chat-message user"><strong>Tú</strong><p>{pending}</p></div>}
+        </div>
+        <form onSubmit={send}>
+          <label>Tu pregunta<textarea value={draft} required maxLength={3000} rows={2} readOnly={!!pending} onChange={e => setDraft(e.target.value)}
+            onKeyDown={e => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                e.preventDefault()
+                if (draft.trim() && !pending) e.currentTarget.form.requestSubmit()
+              }
+            }} /></label>
+          <p role="status">{pending && 'Preparando respuesta…'}</p>
+          {error && <p role="alert">{error}</p>}
+          <div className="form-actions">
+            <button className="button" disabled={!!pending || !draft.trim()}>Enviar pregunta</button>
+            {history.length > 0 && <button type="button" className="text-action" disabled={!!pending} onClick={() => { setHistory([]); setError('') }}>Borrar historial</button>}
+          </div>
+        </form>
+        <p className="form-note">{storageError ? 'El navegador no permite guardar el historial en este dispositivo.' : 'El historial se guarda en este navegador.'}</p>
+      </div>
     </div>
   )
 }
