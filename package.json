@@ -4,13 +4,15 @@
   "private": true,
   "main": "src/index.js",
   "dependencies": {
+    "express": "4.22.3",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-scripts": "5.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build"
+    "build": "react-scripts build",
+    "serve": "node --env-file-if-exists=.env server/start.cjs"
   },
   "browserslist": [
     ">0.2%",

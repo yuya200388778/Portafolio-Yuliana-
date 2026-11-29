@@ -5,6 +5,7 @@ import About from './sections/About'
 import Experience from './sections/Experience'
 import Projects from './sections/Projects'
 import Contact from './sections/Contact'
+import Value from './sections/Value'
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <About />
         <Experience />
         <Projects />
+        <Value />
         <Contact />
       </main>
       <Footer />

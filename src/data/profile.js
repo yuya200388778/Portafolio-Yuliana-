@@ -10,7 +10,7 @@ export const profile = {
     'Durante mi proceso de formación he adquirido conocimientos relacionados con bases de datos, programación, desarrollo de aplicaciones web, modelado de sistemas y gestión de la información.',
     'Me interesa especialmente el desarrollo de software y la implementación de herramientas tecnológicas que permitan optimizar procesos, mejorar la organización de la información y responder a las necesidades de las organizaciones.',
   ],
-  experience: {
+  experience: [{
     company: 'Bancoomeva',
     area: 'Área administrativa',
     summary:
@@ -22,7 +22,7 @@ export const profile = {
       'Atención a requerimientos',
       'Trabajo en equipo',
     ],
-  },
+  }],
   knowledge: [
     'Bases de datos',
     'Programación',
@@ -31,7 +31,7 @@ export const profile = {
     'Gestión de la información',
   ],
   contact: {
-    email: 'correo@ejemplo.com',
+    email: '',
     linkedin: '',
     github: '',
   },
