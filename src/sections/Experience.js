@@ -1,12 +1,10 @@
 import { profile } from '../data/profile.js'
-import reactMark from '../assets/react-mark.svg'
-import javascriptMark from '../assets/javascript-mark.svg'
-import cssMark from '../assets/css-mark.svg'
+import { FaCss3Alt, FaJsSquare, FaReact } from 'react-icons/fa'
 
 const technologies = [
-  { name: 'React', image: reactMark, use: 'Componentes para las vistas, el carrusel y la conversación.' },
-  { name: 'JavaScript', image: javascriptMark, use: 'Filtros, paginación y comunicación con el servidor.' },
-  { name: 'CSS', image: cssMark, use: 'Tipografía, color y composición para móviles y escritorio.' },
+  { name: 'React', icon: FaReact, use: 'Componentes para las vistas, el carrusel y la conversación.' },
+  { name: 'JavaScript', icon: FaJsSquare, use: 'Filtros, paginación y comunicación con el servidor.' },
+  { name: 'CSS', icon: FaCss3Alt, use: 'Tipografía, color y composición para móviles y escritorio.' },
 ]
 
 export default function Experience() {
@@ -19,18 +17,13 @@ export default function Experience() {
         <p>Formación en análisis de sistemas, bases de datos y desarrollo de aplicaciones web.</p>
         <h3>Tecnologías del portafolio</h3>
         <ul className="tech-list">
-          {technologies.map(tech => (
-            <li key={tech.name}>
-              <img src={tech.image} alt="" width="36" height="36" />
-              <h4>{tech.name}</h4><p>{tech.use}</p>
+          {technologies.map(({ name, icon: Icon, use }) => (
+            <li key={name}>
+              <Icon size={36} aria-hidden="true" />
+              <h4>{name}</h4><p>{use}</p>
             </li>
           ))}
         </ul>
-        <h3>Herramientas de IA del proyecto</h3>
-        <dl className="tool-list">
-          <dt>Codex</dt><dd>Asistencia en la implementación y revisión del código del portafolio.</dd>
-          <dt>API de OpenAI</dt><dd>Generación de respuestas del chat a partir del perfil y el catálogo de proyectos.</dd>
-        </dl>
         <h3>Experiencia laboral</h3>
         <ol className="timeline">
           {profile.experience.map(job => (

@@ -1,4 +1,4 @@
-// Datos personales editables. Los enlaces vacíos ('') no se muestran en la página.
+// Completa las URL de contacto para activar los enlaces de las redes sociales.
 export const profile = {
   name: 'Yuliana Cruz Betancourt',
   shortName: 'Yuliana',
@@ -32,7 +32,7 @@ export const profile = {
   ],
   contact: {
     email: '',
-    linkedin: '',
-    github: '',
+    linkedin: 'https://www.linkedin.com/in/yuliana-cruz-betancourt-6018a4398/',
+    github: 'https://github.com/yuya200388778',
   },
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { FiMessageCircle, FiMinus } from 'react-icons/fi'
 import { postJson } from '../data/request'
 
 const HISTORY = 'portafolio-yuliana.chat.v1'
@@ -68,17 +69,14 @@ export default function PortfolioChat() {
     }}>
       <button className="chat-launcher" type="button" ref={launcher} aria-expanded={open}
         aria-controls="portfolio-chat" aria-haspopup="dialog" onClick={() => open ? closeChat() : setOpen(true)}>
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H10l-6 2 1.4-5A8.5 8.5 0 1 1 21 11.5Z" />
-          <path d="M8.5 10h7m-7 3.5H13" />
-        </svg>
+        <FiMessageCircle size={23} aria-hidden="true" />
         Chat IA
       </button>
       <div id="portfolio-chat" className="chat-panel contact-body" role="dialog" aria-labelledby="chat-title" hidden={!open}>
         <div className="chat-heading">
           <h2 id="chat-title">Asistente del portafolio</h2>
           <button type="button" className="chat-minimize" aria-label="Minimizar chat" onClick={closeChat} ref={minimize}>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            <FiMinus size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="chat-log" role="log" aria-label="Conversación" ref={log} tabIndex={0}>

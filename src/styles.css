@@ -132,12 +132,9 @@ section {
 .tech-list, .timeline { margin: 0; padding: 0; list-style: none; }
 .tech-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
 .tech-list > li { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; }
-.tech-list img { display: block; margin-bottom: .85rem; }
+.tech-list svg { display: block; margin-bottom: .85rem; color: var(--indigo); }
 .tech-list h4, .timeline h4 { margin: 0 0 .3rem; color: var(--indigo); font-size: 1.05rem; }
-.tech-list p, .tool-list dd { color: var(--muted); margin: 0; }
-.tool-list { margin: 0; }
-.tool-list dt { font-weight: 600; }
-.tool-list dt:not(:first-child) { margin-top: .75rem; }
+.tech-list p { color: var(--muted); margin: 0; }
 .timeline > li { position: relative; border-left: 1px solid var(--line); margin-left: .35rem; padding: 0 0 1rem 1.25rem; }
 .timeline > li::before { content: ''; position: absolute; left: -.32rem; top: .55rem; width: .58rem; height: .58rem; border-radius: 50%; background: var(--rose); }
 .timeline .job-area { margin-bottom: .5rem; }
@@ -213,7 +210,7 @@ section {
 @media (max-width: 520px) {
   .tech-list, .contact-fields { grid-template-columns: 1fr; }
   .tech-list > li { display: grid; grid-template-columns: 36px 1fr; gap: 0 .85rem; align-items: start; }
-  .tech-list img { grid-row: span 2; margin: 0; }
+  .tech-list svg { grid-row: span 2; margin: 0; }
 }
 
 /* Proyectos */
@@ -259,9 +256,11 @@ section {
 @media (max-width: 700px) { .project-list { grid-template-columns: 1fr; } }
 
 /* Contacto */
-.contact-list { list-style: none; margin: 0; padding: 0; font-size: 1.25rem; }
-.contact-list li { margin-bottom: 0.5rem; }
-.contact-list a { display: inline-block; padding-block: 0.25rem; overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.contact-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.contact-list a, .social-pending { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; }
+.contact-list a { overflow-wrap: anywhere; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.contact-list svg { flex: none; font-size: 1.2rem; }
+.social-pending { color: var(--muted); }
 .contact-list a:hover { color: var(--rose); }
 
 .footer { text-align: center; padding: 2rem var(--gutter); background: color-mix(in srgb, var(--lilac) 45%, var(--paper)); border-top: 1px solid var(--line); color: var(--muted); }
