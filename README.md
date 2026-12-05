@@ -46,28 +46,21 @@ Para comprobar el contrato con la API y los límites sin consumo, ejecuta `node 
 
 ## Módulos y funcionamiento
 
-La aplicación se recorre en una sola página. [App.js](src/App.js) reúne las secciones y la barra de navegación lleva a cada una mediante enlaces internos.
-
-| Módulo | Qué puede hacer el visitante |
+| Módulo | Recorrido |
 | --- | --- |
-| Presentación y biografía | Ver la foto, el nombre y el perfil de Yuliana. Los botones **Ver proyectos** y **Contactar** llevan directamente a esas secciones. En **Sobre mí** se describen su formación, intereses y conocimientos. |
-| Proyectos | Explorar los 20 proyectos en páginas de hasta 10 tarjetas, con categoría, título y descripción. **Anterior** y **Siguiente** recorren los resultados. Al pulsar una categoría se muestra su primera página. Cada filtro indica cuántos proyectos contiene y **Todos** recupera el catálogo completo. |
-| Tecnologías, estudios y experiencia | Consultar la formación, tres tecnologías con imagen y la trayectoria laboral. Las experiencias se editan en el arreglo `experience` del perfil. |
-| Propuesta de valor | Recorrer tres aportes mediante el carrusel y leer cómo se relacionan la experiencia administrativa y el diseño de sistemas. |
-| Chat y contacto | El botón flotante **Chat IA**, en la esquina inferior derecha, abre el asistente desde cualquier sección. Al minimizarlo se conservan la conversación y el borrador. En **Contacto** se pueden registrar propuestas y ver la confirmación del envío. |
+| Presentación y biografía | La portada reúne retrato, redes profesionales y accesos al catálogo y al formulario. La biografía resume formación, conocimientos e intereses. |
+| Proyectos | El catálogo muestra 20 proyectos en dos páginas. Selecciona categoría y tecnología y pulsa **Filtrar**. **Limpiar filtros** recupera el listado completo. Cada tarjeta muestra título, categoría, descripción, tipo y tecnologías con sus iconos. **Ver detalle** abre un panel lateral que añade usuarios, entregable y objetivo. |
+| Tecnología y trayectoria | Tres tarjetas explican el uso de React, JavaScript y CSS. La vista incluye los estudios, las dos herramientas de IA y tres entradas laborales. Bancoomeva es la experiencia documentada. Taller Nube Clara y Archivo Semilla son ejercicios simulados. |
+| Propuesta de valor | El carrusel recorre tres aportes. La segunda sección relaciona el trabajo administrativo con el diseño de sistemas. |
+| Chat y contacto | Desde cualquier sección, **Chat IA** permite alternar entre conversación y formulario. El historial se guarda en el navegador. La sección **Contacto** también acepta propuestas. La confirmación aparece cuando el servidor guarda el registro. |
 
-### Dónde se edita el contenido
+### Implementación en React
 
-- [Perfil](src/data/profile.js) reúne la presentación, la biografía, la experiencia, los conocimientos y las vías de contacto. El retrato se encuentra en `src/assets/yuliana.jpg`.
-- [Catálogo](src/data/projects.js) contiene las categorías y el arreglo de proyectos. Si se completa el campo `url` de un proyecto, su tarjeta muestra el enlace **Ver proyecto**.
-- [Sección de proyectos](src/sections/Projects.js) guarda la categoría seleccionada con `useState`. El evento `onClick` cambia la selección, `filter` obtiene los proyectos de esa categoría y `map` dibuja sus tarjetas.
-- [Estilos](src/styles.css) define la presentación visual de las secciones y los componentes.
+- [Catálogo y filtros](src/components/CatalogContext.js). `useEffect` carga el módulo de datos bajo demanda y descarta resultados tras el desmontaje. `useReducer` aplica los filtros y reinicia la página en una sola actualización. `useContext` comparte datos y estado entre los controles y la lista.
+- [Tarjetas y navegación](src/sections/Projects.js). `useState` mantiene la selección provisional de filtros. La lista pasa cada proyecto y su acción como props. La ruta `/#/proyectos/sistema-de-inventario` abre el detalle directamente y admite atrás, adelante y recarga. El diálogo se cierra con Escape o su botón.
+- [Contenido](src/data/projects.js). Cada ficha incluye ocho atributos visibles y un identificador estable para el enlace. El portafolio personal describe su implementación. Las demás fichas llevan la etiqueta **Caso ilustrativo**. Sus tecnologías y detalles se proponen para la demostración académica.
+- [Perfil](src/data/profile.js) contiene biografía, experiencia y redes. [Estilos](src/styles.css) reúne los ajustes de escritorio y móvil.
 
-## Requisitos pendientes para la entrega
+## Sustentación
 
-| Vista exigida por la guía | Qué falta completar |
-| --- | --- |
-| Proyectos | Cada tarjeta debe mostrar cinco atributos y ofrecer un botón **Ver detalle** que abra un panel lateral con los ocho atributos del proyecto. La zona superior debe permitir filtrar por dos atributos, uno mediante un selector, con botones **Filtrar** y **Limpiar filtros**. |
-| Trayectoria laboral | Añadir dos experiencias reales a la línea de tiempo para alcanzar las tres exigidas por la guía. |
-
-La guía también evalúa el paso de datos mediante props, el ciclo de vida de los componentes, la carga de información con `useEffect`, el estado compartido con `useContext` y la asincronía con promesas. Para el módulo de IA se evalúan además la elección del modelo, el diseño de prompts y la optimización de tokens.
+Abre [la presentación](public/presentacion.html) en el navegador o visita `/presentacion.html` con la aplicación en ejecución. Usa las flechas para avanzar o retroceder. El botón **Imprimir / PDF** prepara una diapositiva por página. La agenda reserva ocho minutos para la explicación y cuatro para la demostración.

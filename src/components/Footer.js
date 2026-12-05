@@ -6,6 +6,7 @@ export default function Footer() {
       <p className="footer-name">{profile.name}</p>
       <p>{profile.role}</p>
       <p className="footer-meta">Portafolio personal · © {new Date().getFullYear()}</p>
+      <a href="/presentacion.html">Presentación del proyecto</a>
     </footer>
   )
 }
