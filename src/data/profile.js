@@ -22,6 +22,18 @@ export const profile = {
       'Atención a requerimientos',
       'Trabajo en equipo',
     ],
+  }, {
+    company: 'Taller Nube Clara',
+    area: 'Auxiliar de inventario · Experiencia simulada',
+    period: '2025',
+    summary: 'En este caso de práctica, la auxiliar organiza referencias y concilia las entradas con los saldos del almacén.',
+    skills: ['Inventarios', 'Conciliación de datos'],
+  }, {
+    company: 'Archivo Semilla',
+    area: 'Asistente documental · Experiencia simulada',
+    period: '2024',
+    summary: 'El ejercicio consiste en clasificar expedientes y diseñar un índice que facilite su consulta.',
+    skills: ['Clasificación', 'Diseño de índices'],
   }],
   knowledge: [
     'Bases de datos',

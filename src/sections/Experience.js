@@ -24,6 +24,11 @@ export default function Experience() {
             </li>
           ))}
         </ul>
+        <h3>Herramientas de IA</h3>
+        <dl className="project-facts">
+          <dt>Codex</dt><dd>Apoyo en la implementación de componentes y la verificación de los flujos del portafolio.</dd>
+          <dt>API de OpenAI</dt><dd>Clasificación de preguntas y generación de respuestas a partir del contenido del portafolio.</dd>
+        </dl>
         <h3>Experiencia laboral</h3>
         <ol className="timeline">
           {profile.experience.map(job => (

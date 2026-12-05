@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { FiMessageCircle, FiMinus } from 'react-icons/fi'
 import { postJson } from '../data/request'
+import ContactForm from './ContactForm'
 
 const HISTORY = 'portafolio-yuliana.chat.v1'
 
@@ -15,6 +16,7 @@ function loadHistory() {
 
 export default function PortfolioChat() {
   const [open, setOpen] = useState(false)
+  const [view, setView] = useState('chat')
   const [history, setHistory] = useState(loadHistory)
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState('')
@@ -79,6 +81,11 @@ export default function PortfolioChat() {
             <FiMinus size={20} aria-hidden="true" />
           </button>
         </div>
+        <div className="chat-switch" role="group" aria-label="Opciones del asistente">
+          <button type="button" aria-pressed={view === 'chat'} onClick={() => setView('chat')}>Conversación</button>
+          <button type="button" aria-pressed={view === 'contact'} onClick={() => setView('contact')}>Contacto</button>
+        </div>
+        <div hidden={view !== 'chat'}>
         <div className="chat-log" role="log" aria-label="Conversación" ref={log} tabIndex={0}>
           {!history.length && !pending && <p className="chat-empty">Pregúntame por la trayectoria y los proyectos de Yuliana, o por cómo preparar tu CV y tus entrevistas.</p>}
           {history.map((m, i) => (
@@ -104,6 +111,8 @@ export default function PortfolioChat() {
           </div>
         </form>
         <p className="form-note">{storageError ? 'El navegador no permite guardar el historial en este dispositivo.' : 'El historial se guarda en este navegador.'}</p>
+        </div>
+        <div hidden={view !== 'contact'}><ContactForm /></div>
       </div>
     </div>
   )
